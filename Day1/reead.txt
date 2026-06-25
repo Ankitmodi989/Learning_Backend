@@ -1,0 +1,11 @@
+V8 Engine -> it just a c++ which can undersatnd your javascript code
+it follow Ecma script / V8 can be embedded into any C++ application
+server  ka use -> Business logic , security of data
+
+import export 
+Node: BY default CJS module ko follow karta h
+MJS: import export 
+for MJS hme package.json me ja kr type  module likhna padega
+
+what is nodejs ?
+
