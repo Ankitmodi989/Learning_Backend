@@ -1,0 +1,5 @@
+patch and put me difference
+when we want to update any specific field we use patch operation
+if we want to update all field(like usename, age ,DOB) then we use put operation
+ http method -> create update push delete
+ 
