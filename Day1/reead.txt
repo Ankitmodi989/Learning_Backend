@@ -1,6 +1,7 @@
 V8 Engine -> it just a c++ which can undersatnd your javascript code
 it follow Ecma script / V8 can be embedded into any C++ application
-server  ka use -> Business logic , security of data
+The backend is the server side of an application
+server  ka use -> Business logic , security of data,handle authentication and authorization
 
 import export 
 Node: BY default CJS module ko follow karta h
@@ -8,4 +9,18 @@ MJS: import export
 for MJS hme package.json me ja kr type  module likhna padega
 
 what is nodejs ?
+nodejs is a runtime enviroment that help javascript to run outside the server and also provide asyncronuos behaviour to it 
+
+what is libuv?
+Libuv ek cross platform C library h jo Node.js ke andar ansynchronous , non-blocking i/o ko handle karti h . ye ek event loop aur thread pool ke throught kaam karti h .
+it is a general purpose library jo alag alag platform pr jese window ,linux,macOs pe kaam krti h 
+v8 Engine -> libuv -> OS(Timer,File,NetworkCall)
+
+Event loop
+single threaded to handle a asyncronuos operation without blocking the main thread
+
+Macrotasks : setTimeout , setInterval , I/O callbacks
+Microtasks : promise.then, queueMicrotask, MutationObserver
+
+Microtasks have higher priority than Macrotasks
 
