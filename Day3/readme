@@ -3,3 +3,9 @@ when we want to update any specific field we use patch operation
 if we want to update all field(like usename, age ,DOB) then we use put operation
  http method -> create update push delete
  
+
+app.use(express.json())
+use for parshing data  it act as a middleware to convert from json format data -> JS object
+
+
+jab bi aap.use ko call krte h with url like /user and then app.get with url like /user/:id in both case app.use wala hi output aayega you can try it 
