@@ -1,96 +1,116 @@
 const express = require("express");
 const app = express();
 
-const BookStore = [
-    { id: 1, name: "Harry Potter", author: "DevFlux" },
-    { id: 2, name: "Friends", author: "Vikas" },
-    { id: 3, name: "Nexus", author: "Rohit" },
-    { id: 4, name: "DSA", author: "Maharaj" },
-    { id: 5, name: "Prem Kahani", author: "Rohan" }
-]
-
 app.use(express.json());
 
-// app.use("/user",(req,res)=>{       
+const FoodMenu = [
+    { id: 1, food: "Chowmein", category: "veg", price: 500 },
+    { id: 2, food: "Butter Naan", category: "veg", price: 100 },
+    { id: 3, food: "Chicken", category: "non-veg", price: 1000 },
+    { id: 4, food: "Mutton", category: "non-veg", price: 1500 },
+    { id: 5, food: "Momo", category: "veg", price: 300 },
+    { id: 6, food: "Chai", category: "veg", price: 50 },
+    { id: 7, food: "Rajma", category: "veg", price: 300 },
+    { id: 8, food: "Roti", category: "veg", price: 20 },
+    { id: 9, food: "Lolipop", category: "non-veg", price: 700 },
+    { id: 10, food: "Kebab", category: "non-veg", price: 400 },
+    { id: 11, food: "paneer", category: "veg", price: 800 },
+    { id: 12, food: "Egg Curry", category: "non-veg", price: 300 },
+    { id: 13, food: "salad", category: "veg", price: 100 },
+    { id: 14, food: "shourma", category: "veg", price: 300 },
+    { id: 15, food: "Butter Chicken", category: "non-veg", price: 900 },
+    { id: 16, food: "Mushroom", category: "veg", price: 700 },
+]
 
-//     res.send(BookStore);
-// })
+const AddToCart = [];
+// user ka jo bhi food add hoga , wo  idhr jjayega
 
-app.use((req,res,next)=>{
-    const token = "Ankit";
-    if(token == "Ankit"){
-        console.log("verification successfull");
-        next();
-
-    }else{
-        res.status(401).send("Invalid user");
-    }
+app.get("/food", (req, res) => {
+    res.status(200).send(FoodMenu);
 })
-app.get("/Books",(req,res,next)=>{
-    res.status(200).send(BookStore);
-})
 
-app.get("/user/:id", (req, res) => {
-    const id = parseInt(req.params.id);
-    const book = BookStore.find(info => info.id === id)
-    res.send(book);
+
+app.post("/admin", Auth, (req, res) => {
+
+    FoodMenu.push(req.body);
+    res.status(201).send("Item Added Succesfully");
+
 })
 
 app.post("/user", (req, res) => {
 
-    const { id, name, author } = req.body;
+    const id = req.body.id;
+    const item = FoodMenu.find(food => food.id === id);
 
-    const newBook = {
-        id,
-        name,
-        author
-    };
+    if (!item) {
+        return res.status(404).send("Food item not Found");
+    }
 
-    BookStore.push(newBook);
+    const cartItem = AddToCart.find(food => food.id === id);
 
-    res.status(201).send({
-        message: "Book added successfully",
-        data: newBook
-    });
+    if (cartItem) {
+        cartItem.count++;
+    } else {
+        AddToCart.push({
+            ...item,
+            count: 1
+        });
+    }
+    res.status(201).send(AddToCart);
 });
 
-app.put("/user/:id", (req, res) => {
-    const id = parseInt(req.params.id);
 
-    const updatedBooks = BookStore.map(book => {
-        if (book.id === id) {
-            return {
-                id,
-                name: req.body.name,
-                author: req.body.author
-            };
-        }
-        return book;
-    });
-
-    res.send(updatedBooks);
-});
-
-app.patch("/user/:id", (req, res) => {
-    const id = parseInt(req.params.id);
-    const { name } = req.body;
-    const book = BookStore.map((info) => {
-        if (info.id === id) {
-            return { ...info, name: name };
-        }
-        return info;
-    })
-    res.send(book);
-})
-app.delete("/user/:id", (req, res) => {
-    const id = parseInt(req.params.id);
-    const Books = BookStore.filter((info) => info.id !== id);
-    res.send(Books);
+app.get("/user",(req,res)=>{
+    if(AddToCart.empty()){
+        res.send("Item not Found");
+    }else{
+        res.send(AddToCart);
+        
+    }
 })
 
-app.use("/contact", (req, res) => {
-    res.send("This is my contact page");
+app.delete("/admin/:id", Auth, (req, res) => {
+
+    const id = parseInt(req.params.id);
+
+    const index = FoodMenu.findIndex(item => item.id === id);
+
+    if (index === -1) {
+        res.send("Item Doesn't Exist");
+    }
+    else {
+        FoodMenu.splice(index, 1);
+        res.send("Succesfully Deleted");
+    }
+
+
 })
+
+app.patch("/admin", Auth, (req, res) => {
+
+
+    const id = req.body.id;
+
+    const fooddata = FoodMenu.find(item => item.id === id);
+
+    if (fooddata) {
+
+        if (req.body.food)
+            fooddata.food = req.body.food;
+        if (req.body.category)
+            fooddata.category = req.body.category;
+        if (req.body.price)
+            fooddata.price = req.body.price;
+
+        res.send("Successfully Updated");
+    }
+    else {
+        res.send("Item not exist")
+    }
+
+
+})
+
 app.listen(4000, () => {
-    console.log("Listening at post no. 4000");
+    console.log("Listening at port 4000");
 })
