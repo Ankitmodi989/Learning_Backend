@@ -32,8 +32,13 @@ app.get("/food", (req, res) => {
 
 app.post("/admin", Auth, (req, res) => {
 
-    FoodMenu.push(req.body);
-    res.status(201).send("Item Added Succesfully");
+    try {
+        FoodMenu.push(req.body);
+        res.status(201).send("Item Added Succesfully");
+    }
+    catch (err) {
+        res.send(err);
+    }
 
 })
 
@@ -60,27 +65,31 @@ app.post("/user", (req, res) => {
 });
 
 
-app.get("/user",(req,res)=>{
-    if(AddToCart.empty()){
+app.get("/user", (req, res) => {
+    if (AddToCart.empty()) {
         res.send("Item not Found");
-    }else{
+    } else {
         res.send(AddToCart);
-        
+
     }
 })
 
 app.delete("/admin/:id", Auth, (req, res) => {
 
-    const id = parseInt(req.params.id);
+    try {
+        const id = parseInt(req.params.id);
 
-    const index = FoodMenu.findIndex(item => item.id === id);
+        const index = FoodMenu.findIndex(item => item.id === id);
 
-    if (index === -1) {
-        res.send("Item Doesn't Exist");
-    }
-    else {
-        FoodMenu.splice(index, 1);
-        res.send("Succesfully Deleted");
+        if (index === -1) {
+            res.send("Item Doesn't Exist");
+        }
+        else {
+            FoodMenu.splice(index, 1);
+            res.send("Succesfully Deleted");
+        }
+    } catch (err) {
+        res.send("Some error:" + err);
     }
 
 
@@ -110,6 +119,17 @@ app.patch("/admin", Auth, (req, res) => {
 
 
 })
+
+app.get("/dummy", (req, res) => {
+    try {
+        throw new Error('BROKEN')
+        res.send("Hello Coder");
+    }
+    catch (err) {
+        res.send("Some error Occured" + err);
+    }
+})
+
 
 app.listen(4000, () => {
     console.log("Listening at port 4000");
