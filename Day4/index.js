@@ -1,5 +1,6 @@
 const express = require("express");
 const app = express();
+const {Auth} = require("./Middleware/auth")
 
 app.use(express.json());
 
@@ -28,6 +29,9 @@ const AddToCart = [];
 app.get("/food", (req, res) => {
     res.status(200).send(FoodMenu);
 })
+
+// Authenticate admin here
+// app.use("/admin",Auth)
 
 
 app.post("/admin", Auth, (req, res) => {

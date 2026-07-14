@@ -1,0 +1,27 @@
+what is the difference between a database and a DBMS?
+A DBMS(Database Management System) is a software that help us create,manage,upadate,delete and retrieve data from a databse.
+a databse is where the data is stored.
+
+RDBMS (software) ex mysql , SQL language
+
+what is MongoDB?
+MongoDB is a NoSQL DBMS that store data as JSON - like document(BSON internally). instead of table and row, MongoDB organizes data inti database,collections and documents.
+
+What is a Collection?
+A collection is a group of related documents in MongoDB. It is similar to a table in SQL.
+
+What is a Document?
+A document is a single record in a MongoDB collection. It stores data in JSON-like (BSON) format as key-value pairs.
+
+What is MongoDB Compass?
+MongoDB Compass is the official graphical user interface (GUI) for MongoDB. 
+It allows developers to create databases, manage collections, view documents, and perform CRUD operations without writing MongoDB commands.
+
+what is mogod?
+mogod is a MongoDB database server
+
+what is mongosh?
+MongoDB Shell -> it is  used to interact with the MongoDB server by executing MongoDB commands
+
+
+
