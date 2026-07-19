@@ -1,44 +1,39 @@
-const { MongoClient } = require('mongodb');
-
-const url = "mongodb+srv://ankitmodi:Ankit123@codingadda.450yu6a.mongodb.net/";
-const client = new MongoClient(url);
-
-const dbName = 'test';
+const mongoose = require('mongoose');
+const User = require("./Schema/user")
 
 async function main() {
-    // Use connect method to connect to the server
-    await client.connect();
-    console.log("Connected successfully to server");
-    const db = client.db(dbName);
-    const collection = db.collection('user');
 
-    // the following code example can be pasted here...
+  await mongoose.connect("mongodb+srv://ankitmodi:Ankit123@codingadda.450yu6a.mongodb.net/test");
 
-// const finalResult = collection.find({});
-// const ans = await finalResult.toArray();
+  // Model ko create === Collection create karna(Table ko create karna)
+  // Class create kari hai
+  // const User = mongoose.model("user",userSchema);
+  // const user1 = new User({
+  //   name: "Rohit",
+  //   age: 20,
+  //   city: "Dwarka",
+  //   gender: "Male",
+  // });
 
-// let balance =0;
+  // const result = await user1.save();
+  // console.log(result);
+  // Document ko create kiya hai or Object ko create kiya hai
+  // const user1 = new User({name:"Rohit",age:20,city:"dwarka", gender:"Male"});
+  // await user1.save();
 
-// for await (const doc of finalResult){
-//     console.log(doc);
-//     balance++;
-// }
-// console.log('Found document =>',ans);
+  // await User.create({name:"Mohan", city:"pakistan", age:30});
 
-// const insertResult = await collection.insertOne({name:"Ankit Modi",age : 40});
-// console.log('Inserted document =>',insertResult);
 
-// const insertResult = await collection.insertMany([{a :1},{a:2},{a:3}]);
-// console.log("Inserted document =>",insertResult); 
+  // await User.insertMany([{name:"Ipsita", age:18},{age:25, gender:"Male"}]);
 
-const filteredDocs = await collection.find({ a: 3 }).toArray();
-console.log('Found documents filtered by { a: 3 } =>', filteredDocs);
 
-  return 'done.';
+  // const ans = await User.find({});
+  // console.log(ans);
+
+  // const result = await User.find({name:"Rohit"});
+  // console.log(result);
 
 }
 
-main()
-    .then(console.log)
-    .catch(console.error)
-    .finally(() => client.close());
+
+module.exports = main;

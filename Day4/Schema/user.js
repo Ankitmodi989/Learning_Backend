@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+
 const {Schema} = mongoose;
 
 const userschema = new Schema({
@@ -9,6 +10,6 @@ const userschema = new Schema({
 
 })
 
-const User = mongoose.model("user",userschema);
+const User = mongoose.model("users",userschema);
 
 module.exports = User;
