@@ -5,41 +5,86 @@ const User = require("./Schema/user")
 
 app.use(express.json());
 
-// CRUD: create Read Update Delete
+app.post("/register", async (req,res)=>{
 
-// app.get("/info",async(req,res)=>{
+    try{
 
-//     const ans = await User.find({});
-//     res.send(ans);
+        // Validate kya uske andar firstName
+        // req.body ke andar data aaya hai, usmein first_name persent hona chaiye
+        const mandatoryField = ["firstName","emailId","age"]
 
-// })
+        const IsAllowed = mandatoryField.every((k)=> Object.keys(req.body).includes(k));
 
-// app.post("/info", async(req,res)=>{
+        if(!IsAllowed)
+            throw new Error("Fields Missing");
+
+        await User.create(req.body);
+        res.send("User Registered Successfully");
+    }
+    catch(err){
+        res.send("Error "+ err.message);
+    }
+})
+
+app.get("/info", async(req,res)=>{
+
+    try{
+       const result = await User.find();
+       res.send(result);
+    }
+    catch(err){
+        res.send("Error"+err.message);
+    }
+})
+
+app.get("/user/:id", async(req,res)=>{
     
-//     // const ans = new User(req.body);
-//     // await ans.save();
-    
-//     try{
-//     await User.create(req.body);
-//     res.send("Succesfully Updated");
-//     }
-//     catch(err){
-//         res.status(500).send(err);
-//     }
-// })
+    try{
+        
+        const result = await User.findById(req.params.id);
+        res.send(result);
 
-// app.delete("/info", async (req,res)=>{
+    }
+    catch(err){
+       
+        res.send("Error"+err.message);
+    }
 
-//     await User.deleteOne({name:"Vishal"});
-//     res.send("Deleted");
-// })
 
-// app.put("/info", async (req,res)=>{
-    
-//     const result = await User.updateOne({ name: 'Mohan' }, { age: 40, city:"Bangladesh"});
-//     res.send("Updated Succesfully");
-// })
+})
 
+app.delete("/user/:id", async (req,res)=>{
+
+    try{
+        await User.findByIdAndDelete(req.params.id);
+        res.send("Deleted Succesfully");
+    }
+    catch(err){
+        
+        res.send("Error"+err.message);
+    }
+
+
+})
+
+// {
+//     "_id":"67ec0a8bffe09233dc9c93fc",
+//     "age": 12,
+//     "emailId": "mohan@gmail.com"
+// }
+
+app.patch("/user", async(req,res)=>{
+
+    try{
+        const {_id, ...update} = req.body;
+
+        await User.findByIdAndUpdate(_id,update,{"runValidators":true});
+        res.send("Update Succesfully");
+    }
+    catch(err){
+        res.send("Error "+err.message);
+    }
+})
 
 main()
 .then(async()=>{
